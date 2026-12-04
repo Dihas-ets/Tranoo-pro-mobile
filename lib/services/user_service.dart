@@ -39,7 +39,8 @@ class UserService extends ChangeNotifier {
   }
 
   UserRole? _currentRole;
-  String? _vendeurType; // 'mixte' | 'vehicules' | 'pieces' | 'motos' | null (compat)
+  String?
+      _vendeurType; // 'mixte' | 'vehicules' | 'pieces' | 'motos' | null (compat)
 
   // =============================
   // IMPORTANT : URL DU BACKEND
@@ -62,16 +63,21 @@ class UserService extends ChangeNotifier {
   bool get isChauffeur => _currentRole == UserRole.chauffeur;
   bool get isAgentCommercial => _currentRole == UserRole.agentCommercial;
   bool get isLivreur => _currentRole == UserRole.livreur;
-  
+
   // Getters utilitaires pour la logique de vente
   bool get peutVendreVehicules =>
-      isVendeur && (_vendeurType == null || _vendeurType == 'mixte' || _vendeurType == 'vehicules');
-      
-  bool get peutVendrePieces =>
-      isVendeur && (_vendeurType == null || _vendeurType == 'mixte' || _vendeurType == 'pieces');
+      isVendeur &&
+      (_vendeurType == null ||
+          _vendeurType == 'mixte' ||
+          _vendeurType == 'vehicules');
 
-  bool get peutVendreMotos =>
-      isVendeur && _vendeurType == 'motos';
+  bool get peutVendrePieces =>
+      isVendeur &&
+      (_vendeurType == null ||
+          _vendeurType == 'mixte' ||
+          _vendeurType == 'pieces');
+
+  bool get peutVendreMotos => isVendeur && _vendeurType == 'motos';
 
   void setRole(UserRole role) {
     _currentRole = role;
@@ -89,6 +95,116 @@ class UserService extends ChangeNotifier {
     _currentRole = null;
     _vendeurType = null;
     notifyListeners();
+  }
+
+  Future<Response> requestProRegistrationOtp({
+    required Map<String, dynamic> profile,
+  }) {
+    return _dio.post('/pro-auth/register/request-otp', data: profile);
+  }
+
+  Future<Response> verifyProRegistrationOtp({
+    required String challengeId,
+    required String code,
+  }) {
+    return _dio.post(
+      '/pro-auth/register/verify-otp',
+      data: {'challengeId': challengeId, 'code': code},
+    );
+  }
+
+  Future<Response> completeProRegistration({
+    required String challengeId,
+    required String verificationToken,
+    required Map<String, dynamic> profile,
+  }) {
+    return _dio.post(
+      '/pro-auth/register/complete',
+      data: {
+        ...profile,
+        'challengeId': challengeId,
+        'verificationToken': verificationToken,
+      },
+    );
+  }
+
+  Future<Response> requestProLoginOtp({required String telephone}) {
+    return _dio.post(
+      '/pro-auth/login/request-otp',
+      data: {'telephone': telephone},
+    );
+  }
+
+  Future<Response> verifyProLoginOtp({
+    required String challengeId,
+    required String code,
+  }) {
+    return _dio.post(
+      '/pro-auth/login/verify-otp',
+      data: {'challengeId': challengeId, 'code': code},
+    );
+  }
+
+  Future<Response> resolveProSocialSession({
+    required String idToken,
+    required String nom,
+    required String prenoms,
+  }) {
+    return _dio.post(
+      '/pro-auth/social/resolve',
+      data: {'idToken': idToken, 'nom': nom, 'prenoms': prenoms},
+    );
+  }
+
+  Future<Response> requestProSocialOtp({
+    required String idToken,
+    required Map<String, dynamic> profile,
+  }) {
+    return _dio.post(
+      '/pro-auth/social/request-otp',
+      data: {...profile, 'idToken': idToken},
+    );
+  }
+
+  Future<Response> verifyProSocialOtp({
+    required String challengeId,
+    required String code,
+  }) {
+    return _dio.post(
+      '/pro-auth/social/verify-otp',
+      data: {'challengeId': challengeId, 'code': code},
+    );
+  }
+
+  Future<Response> completeProSocialRegistration({
+    required String idToken,
+    required String challengeId,
+    required String verificationToken,
+    required Map<String, dynamic> profile,
+  }) {
+    return _dio.post(
+      '/pro-auth/social/complete-registration',
+      data: {
+        ...profile,
+        'idToken': idToken,
+        'challengeId': challengeId,
+        'verificationToken': verificationToken,
+      },
+    );
+  }
+
+  Future<Response> completeProSocialProfile({
+    required String idToken,
+    required Map<String, dynamic> profile,
+  }) {
+    return _dio.post(
+      '/pro-auth/social/complete-profile',
+      data: {...profile, 'idToken': idToken},
+    );
+  }
+
+  Future<UserCredential> signInWithProCustomToken(String customToken) {
+    return FirebaseAuth.instance.signInWithCustomToken(customToken);
   }
 
   // Inscription : crée l'utilisateur Firebase, puis l'enregistre dans MongoDB via le backend
@@ -153,16 +269,20 @@ class UserService extends ChangeNotifier {
       if (longitude != null) data['longitude'] = longitude;
       if (adresse != null && adresse.isNotEmpty) data['adresse'] = adresse;
       if (ville != null && ville.isNotEmpty) data['ville'] = ville;
-      if (fournisseurProfil != null) data['fournisseurProfil'] = fournisseurProfil;
+      if (fournisseurProfil != null)
+        data['fournisseurProfil'] = fournisseurProfil;
       if (referralCode != null) data['referralCode'] = referralCode;
       if (captchaToken != null && captchaToken.isNotEmpty) {
         data['captchaToken'] = captchaToken;
       }
-      
+
       // Ajouter les données véhicule (livreur/chauffeur)
-      if (vehiculeImmatriculation != null || vehiculeType != null || vehiculeMarque != null) {
+      if (vehiculeImmatriculation != null ||
+          vehiculeType != null ||
+          vehiculeMarque != null) {
         data['vehicule'] = {
-          if (vehiculeImmatriculation != null) 'immatriculation': vehiculeImmatriculation,
+          if (vehiculeImmatriculation != null)
+            'immatriculation': vehiculeImmatriculation,
           if (vehiculeType != null) 'type': vehiculeType,
           if (vehiculeMarque != null) 'marque': vehiculeMarque,
           if (vehiculeModele != null) 'modele': vehiculeModele,

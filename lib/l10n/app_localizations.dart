@@ -5716,6 +5716,66 @@ abstract class AppLocalizations {
   /// **'Registration form'**
   String get registrationForm;
 
+  /// No description provided for @registrationLegalAgreementPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the'**
+  String get registrationLegalAgreementPrefix;
+
+  /// No description provided for @registrationLegalAgreementJoiner.
+  ///
+  /// In en, this message translates to:
+  /// **'and the'**
+  String get registrationLegalAgreementJoiner;
+
+  /// No description provided for @registrationPrivacyPolicyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get registrationPrivacyPolicyLabel;
+
+  /// No description provided for @registrationConsentRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the terms and policy to continue.'**
+  String get registrationConsentRequired;
+
+  /// No description provided for @registrationLegalLinkOpenError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this page. Please try again later.'**
+  String get registrationLegalLinkOpenError;
+
+  /// No description provided for @profileCompletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your professional profile'**
+  String get profileCompletionTitle;
+
+  /// No description provided for @profileCompletionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your role and complete the requested information.'**
+  String get profileCompletionSubtitle;
+
+  /// No description provided for @socialSignupSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations!'**
+  String get socialSignupSuccessTitle;
+
+  /// No description provided for @socialSignupSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Tranoo Pro account has been created. Complete your professional profile to continue.'**
+  String get socialSignupSuccessBody;
+
+  /// No description provided for @socialSignupContinueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete my profile'**
+  String get socialSignupContinueButton;
+
   /// No description provided for @familyName.
   ///
   /// In en, this message translates to:

@@ -12,7 +12,20 @@
           "package_name": "tech.dihas.tramoo"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "532909089194-ugtmkoq6bud1t9a7t1gqs14smki7pg94.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo",
+            "certificate_hash": "5c29fb6ae2f76993232d2f2a3676ee8cd8ea7ee6"
+          }
+        },
+        {
+          "client_id": "532909089194-d6g2e51l0271k1cd1tlqqkt89m5t27r1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBGyKoZRckr8JoRvyDN-pMJ0e3UJY7a4h8"
@@ -20,7 +33,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "532909089194-d6g2e51l0271k1cd1tlqqkt89m5t27r1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "532909089194-g77slsavre75gnke9msbfka43nnumbo5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.tranoo"
+              }
+            }
+          ]
         }
       }
     },
@@ -31,7 +56,20 @@
           "package_name": "tech.dihas.tramoo_pro"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "532909089194-18h19s5476ms7n1dren3dlt3rl2dtiii.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo_pro",
+            "certificate_hash": "5c29fb6ae2f76993232d2f2a3676ee8cd8ea7ee6"
+          }
+        },
+        {
+          "client_id": "532909089194-d6g2e51l0271k1cd1tlqqkt89m5t27r1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyBGyKoZRckr8JoRvyDN-pMJ0e3UJY7a4h8"
@@ -39,7 +77,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "532909089194-d6g2e51l0271k1cd1tlqqkt89m5t27r1.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "532909089194-g77slsavre75gnke9msbfka43nnumbo5.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.tranoo"
+              }
+            }
+          ]
         }
       }
     }

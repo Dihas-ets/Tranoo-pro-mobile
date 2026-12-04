@@ -5,14 +5,14 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   audioplayers_windows
   file_selector_windows
-  firebase_auth
   firebase_core
+  firebase_auth
   firebase_storage
   geolocator_windows
   permission_handler_windows
   rive_native
-  share_plus
   url_launcher_windows
+  share_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

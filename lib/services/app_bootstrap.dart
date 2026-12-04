@@ -46,7 +46,8 @@ class AppBootstrap {
     prefs ??= await SharedPreferences.getInstance();
     hasSeenOnboarding = prefs!.getBool('hasSeenOnboarding') ?? false;
     cachedToken = prefs!.getString(myauth.AuthProvider.tokenPrefsKey);
-    cachedUser = _decodeUser(prefs!.getString(myauth.AuthProvider.userPrefsKey));
+    cachedUser =
+        _decodeUser(prefs!.getString(myauth.AuthProvider.userPrefsKey));
 
     final firebaseUser = FirebaseAuth.instance.currentUser;
     final hadGhostCache =

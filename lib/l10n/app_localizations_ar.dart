@@ -3038,6 +3038,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registrationForm => 'نموذج التسجيل';
 
   @override
+  String get registrationLegalAgreementPrefix => 'أوافق على';
+
+  @override
+  String get registrationLegalAgreementJoiner => 'و';
+
+  @override
+  String get registrationPrivacyPolicyLabel => 'سياسة الخصوصية';
+
+  @override
+  String get registrationConsentRequired =>
+      'يرجى قبول الشروط وسياسة الخصوصية للمتابعة.';
+
+  @override
+  String get registrationLegalLinkOpenError =>
+      'تعذر فتح هذه الصفحة. يرجى المحاولة لاحقاً.';
+
+  @override
+  String get profileCompletionTitle => 'ملفك المهني';
+
+  @override
+  String get profileCompletionSubtitle => 'اختر دورك وأكمل المعلومات المطلوبة.';
+
+  @override
+  String get socialSignupSuccessTitle => 'تهانينا!';
+
+  @override
+  String get socialSignupSuccessBody =>
+      'تم إنشاء حساب Tranoo Pro. أكمل ملفك المهني للمتابعة.';
+
+  @override
+  String get socialSignupContinueButton => 'إكمال ملفي الشخصي';
+
+  @override
   String get familyName => 'اسم العائلة';
 
   @override

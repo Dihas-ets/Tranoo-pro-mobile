@@ -111,12 +111,6 @@ class FeexPayService {
               data['short_code'],
         };
       } else {
-        return {
-          'status': 'error',
-          'message': _extractErrorMessage(response),
-        };
-      }
-    } catch (e) {
         PaymentDebugLogger.api(
           'POST',
           _feexLinkInitPath,
@@ -130,6 +124,14 @@ class FeexPayService {
       }
     } catch (e) {
       PaymentDebugLogger.blocked('FEEXPAY_SERVICE', 'startPayment exception', e);
+      return {
+        'status': 'error',
+        'message': FeexPayConfig.errorMessages['network_error']!,
+      };
+    }
+  }
+
+  static Future<Map<String, dynamic>> checkTransactionStatus(
     String transactionId,
   ) async {
     try {

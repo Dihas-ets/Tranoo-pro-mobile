@@ -3065,6 +3065,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registrationForm => 'Registration form';
 
   @override
+  String get registrationLegalAgreementPrefix => 'I accept the';
+
+  @override
+  String get registrationLegalAgreementJoiner => 'and the';
+
+  @override
+  String get registrationPrivacyPolicyLabel => 'Privacy Policy';
+
+  @override
+  String get registrationConsentRequired =>
+      'Please accept the terms and policy to continue.';
+
+  @override
+  String get registrationLegalLinkOpenError =>
+      'Could not open this page. Please try again later.';
+
+  @override
+  String get profileCompletionTitle => 'Your professional profile';
+
+  @override
+  String get profileCompletionSubtitle =>
+      'Choose your role and complete the requested information.';
+
+  @override
+  String get socialSignupSuccessTitle => 'Congratulations!';
+
+  @override
+  String get socialSignupSuccessBody =>
+      'Your Tranoo Pro account has been created. Complete your professional profile to continue.';
+
+  @override
+  String get socialSignupContinueButton => 'Complete my profile';
+
+  @override
   String get familyName => 'Last name';
 
   @override

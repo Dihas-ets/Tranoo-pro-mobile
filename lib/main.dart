@@ -557,17 +557,16 @@ class _SplashFlowState extends State<SplashFlow> {
   }
 
   Future<void> _goToApp() async {
+    FlutterNativeSplash.remove();
     try {
       final dest = await AppBootstrap.resolveEntryWidget(context);
       if (!mounted) return;
-      FlutterNativeSplash.remove();
       setState(() {
         _destination = dest;
         _showApp = true;
       });
     } catch (_) {
       if (!mounted) return;
-      FlutterNativeSplash.remove();
       setState(() {
         _destination = AppBootstrap.fallbackEntry();
         _showApp = true;

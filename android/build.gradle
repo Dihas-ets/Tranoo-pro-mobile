@@ -7,6 +7,7 @@ subprojects {
         if (project.hasProperty("android")) {
             // Force a 16 KB page-size compatible NDK for native libs.
             project.android.ndkVersion = "27.0.12077973"
+            project.android.compileSdk = 36
 
         }
 
@@ -26,7 +27,7 @@ buildscript {
 
     dependencies {
 
-        classpath 'com.android.tools.build:gradle:8.6.0'
+        classpath 'com.android.tools.build:gradle:9.1.1'
 
     }
 

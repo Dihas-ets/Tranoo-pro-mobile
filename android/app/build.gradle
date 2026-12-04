@@ -44,7 +44,6 @@ android {
         }
 
         debug {
-            signingConfig signingConfigs.release
             minifyEnabled false
             shrinkResources false
         }
