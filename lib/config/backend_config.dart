@@ -1,24 +1,11 @@
-/// Basculer ici entre LOCAL et PROD
-/// Décommente simplement l'option qui t'intéresse puis commente l'autre.
-const bool kUseProdBackend = true; // <- Local (même réseau Wi-Fi)
-// const bool kUseProdBackend = true; // <- Production
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
-// ---- Paramètres locaux (téléphone physique connecté au même réseau Wi-Fi) ----
-const String kLocalHost = '192.168.1.69';
-const String kLocalPort = '5005';
-const String kLocalBaseNoApi = 'http://$kLocalHost:$kLocalPort';
-const String kLocalBaseUrl = '$kLocalBaseNoApi/api';
+String getBackendBaseUrl() {
+  final baseUrl = dotenv.env['BACKEND_BASE_URL']?.trim();
+  if (baseUrl == null || baseUrl.isEmpty) {
+    throw StateError('BACKEND_BASE_URL est manquant dans le fichier .env.');
+  }
+  return baseUrl.replaceFirst(RegExp(r'/+$'), '');
+}
 
-// ---- Paramètres production ----
-const String kProdBaseNoApi = 'https://api.tranoo.store';
-const String kProdBaseUrl = '$kProdBaseNoApi/api';
-
-// Si tu préfères ne pas toucher au booléen ci-dessus,
-// tu peux aussi copier/coller les deux lignes suivantes
-// et commenter/décommenter selon tes besoins :
-// const String kManualBackendNoApi = 'http://192.168.1.xxx:5000'; // LOCAL
-// const String kManualBackendNoApi = 'https://api.tranoo.store'; // PROD
-
-String getApiBaseUrl() => kUseProdBackend ? kProdBaseUrl : kLocalBaseUrl;
-String getBackendBaseUrl() =>
-    kUseProdBackend ? kProdBaseNoApi : kLocalBaseNoApi;
+String getApiBaseUrl() => '${getBackendBaseUrl()}/api';
