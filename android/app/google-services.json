@@ -14,6 +14,22 @@
       },
       "oauth_client": [
         {
+          "client_id": "532909089194-acfce9lsidp3dn8clukk9vp71qf3rcvd.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo",
+            "certificate_hash": "a8ae7255b5ca99d4c03d1261c19752dce650d0bc"
+          }
+        },
+        {
+          "client_id": "532909089194-icr1rb0jnnt8ttdalb6k92dvs1iq0cdm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo",
+            "certificate_hash": "9a36166fb799dc026510c794132288ed4538f1a5"
+          }
+        },
+        {
           "client_id": "532909089194-ugtmkoq6bud1t9a7t1gqs14smki7pg94.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
@@ -63,6 +79,22 @@
           "android_info": {
             "package_name": "tech.dihas.tramoo_pro",
             "certificate_hash": "5c29fb6ae2f76993232d2f2a3676ee8cd8ea7ee6"
+          }
+        },
+        {
+          "client_id": "532909089194-cle9p21q8ahn6jdr7a6iim8m9df2vrdf.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo_pro",
+            "certificate_hash": "59ca7604ae8eb2aa7f858a858db1941f7f5900b2"
+          }
+        },
+        {
+          "client_id": "532909089194-t43ij53lmjkoj1jl3igkn2682laq3vlq.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "tech.dihas.tramoo_pro",
+            "certificate_hash": "d39e157dc5932aac0721f1b2354abc50e3893406"
           }
         },
         {
